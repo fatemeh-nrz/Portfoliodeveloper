@@ -1,0 +1,313 @@
+:root {
+      --bg-color: #1f242d;
+      --second-bg-color: #323946;
+      --main-color: #7cf03d;
+      --white-color: #ffffff;
+      --disabled-color: rgba(255, 255, 255, 0.2);
+    }
+
+    * {
+      box-sizing: border-box;
+      font-family: 'Poppins', 'Vazirmatn', sans-serif;
+    }
+
+    html[dir="rtl"] * {
+      font-family: 'Vazirmatn', 'Poppins', sans-serif;
+    }
+
+    body {
+      background-color: var(--bg-color);
+      color: var(--white-color);
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    /* Animated Dual Rotating Arcs around Hero Portrait (Slower, smoother 16s cycle) */
+    .img-box {
+      position: relative;
+      width: clamp(270px, 31vw, 410px);
+      height: clamp(270px, 31vw, 410px);
+      border-radius: 50%;
+      padding: 6px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+    }
+
+    .img-box::before,
+    .img-box::after {
+      content: '';
+      position: absolute;
+      width: 140%;
+      height: 140%;
+      background: conic-gradient(
+        transparent 0deg,
+        transparent 210deg,
+        var(--main-color) 250deg,
+        var(--main-color) 330deg,
+        transparent 360deg
+      );
+      animation: rotateBorder 16s linear infinite;
+    }
+
+    .img-box::after {
+      animation-delay: -8s;
+    }
+
+    @keyframes rotateBorder {
+      100% {
+        transform: rotate(360deg);
+      }
+    }
+
+    .img-item {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      background: radial-gradient(circle at 50% 35%, #2c3442 0%, #171b22 100%);
+      border-radius: 50%;
+      border: 2px solid var(--bg-color);
+      display: flex;
+      justify-content: center;
+      align-items: flex-end;
+      overflow: hidden;
+      z-index: 1;
+    }
+
+    /* Animated Role Text Effect (Slower 6s cycle, LTR & RTL aware) */
+    .role-text {
+      position: relative;
+      display: inline-block;
+      color: transparent;
+      -webkit-text-stroke: 0.7px var(--main-color);
+      font-weight: 700;
+      vertical-align: bottom;
+    }
+
+    html[dir="rtl"] .role-text {
+      -webkit-text-stroke: 0px transparent;
+      color: rgba(124, 240, 61, 0.25);
+    }
+
+    .role-text::before {
+      content: attr(data-text);
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 0%;
+      height: 100%;
+      color: var(--main-color);
+      -webkit-text-stroke: 0px transparent;
+      border-right: 2px solid var(--main-color);
+      overflow: hidden;
+      white-space: nowrap;
+      animation: fillRoleText 6s ease-in-out infinite;
+    }
+
+    html[dir="rtl"] .role-text::before {
+      left: auto;
+      right: 0;
+      border-right: none;
+      border-left: 2px solid var(--main-color);
+    }
+
+    @keyframes fillRoleText {
+      0%, 14% {
+        width: 0%;
+      }
+      45%, 72% {
+        width: 100%;
+      }
+      90%, 100% {
+        width: 0%;
+      }
+    }
+
+    /* Staircase / Bar Wipe Page Transition (Deliberate, slower timing & longer stagger delays) */
+    .bars-box {
+      position: fixed;
+      inset: 0;
+      display: flex;
+      pointer-events: none;
+      z-index: 9999;
+    }
+
+    .bars-box .bar {
+      width: 100%;
+      height: 100%;
+      background: #ffffff;
+      transform: translateY(-100%);
+    }
+
+    .bars-box.active .bar {
+      animation: barWipeDown 1.15s cubic-bezier(0.77, 0, 0.175, 1) forwards;
+    }
+
+    .bars-box.active .bar:nth-child(1) { animation-delay: 0.00s; }
+    .bars-box.active .bar:nth-child(2) { animation-delay: 0.11s; }
+    .bars-box.active .bar:nth-child(3) { animation-delay: 0.22s; }
+    .bars-box.active .bar:nth-child(4) { animation-delay: 0.33s; }
+    .bars-box.active .bar:nth-child(5) { animation-delay: 0.44s; }
+    .bars-box.active .bar:nth-child(6) { animation-delay: 0.55s; }
+
+    @keyframes barWipeDown {
+      0% {
+        transform: translateY(-100%);
+        background-color: #ffffff;
+      }
+      42%, 58% {
+        transform: translateY(0%);
+        background-color: #ffffff;
+      }
+      100% {
+        transform: translateY(100%);
+        background-color: #1f242d;
+      }
+    }
+
+    /* Section visibility & smooth opacity 0 -> 1 fade-in */
+    .page-section {
+      display: none;
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.95s cubic-bezier(0.22, 1, 0.36, 1) 0.18s,
+                  transform 0.95s cubic-bezier(0.22, 1, 0.36, 1) 0.18s;
+    }
+
+    .page-section.active {
+      display: block;
+    }
+
+    .page-section.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Staggered Home Hero child entrance for extra smooth opacity 0 -> 1 reveal */
+    #home .hero-reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    #home.visible .hero-reveal-1 { opacity: 1; transform: translateY(0); transition-delay: 0.20s; }
+    #home.visible .hero-reveal-2 { opacity: 1; transform: translateY(0); transition-delay: 0.36s; }
+    #home.visible .hero-reveal-3 { opacity: 1; transform: translateY(0); transition-delay: 0.52s; }
+    #home.visible .hero-reveal-4 { opacity: 1; transform: translateY(0); transition-delay: 0.68s; }
+    #home.visible .hero-reveal-5 { opacity: 1; transform: translateY(0); transition-delay: 0.42s; }
+
+    /* Outlined Large Project Number */
+    .project-numb {
+      font-size: clamp(3.5rem, 6vw, 5.2rem);
+      font-weight: 800;
+      line-height: 1;
+      color: transparent;
+      -webkit-text-stroke: 1.5px var(--white-color);
+      user-select: none;
+    }
+
+    /* Custom Neon Scrollbar for Resume Experience & Education */
+    .neon-scroll::-webkit-scrollbar {
+      width: 6px;
+    }
+
+    .neon-scroll::-webkit-scrollbar-track {
+      background: transparent;
+    }
+
+    .neon-scroll::-webkit-scrollbar-thumb {
+      background: transparent;
+      border-radius: 9999px;
+    }
+
+    .neon-scroll:hover::-webkit-scrollbar-thumb {
+      background: var(--main-color);
+    }
+
+    /* Service Card Arrow Rotation (Slower, smooth 0.5s) */
+    .service-card .arrow-btn {
+      transition: transform 0.5s ease, background-color 0.5s ease, color 0.5s ease;
+    }
+
+    .service-card:hover .arrow-btn {
+      background-color: var(--main-color);
+      color: var(--bg-color);
+      transform: rotate(-45deg);
+    }
+
+    html[dir="rtl"] .service-card:hover .arrow-btn {
+      transform: rotate(45deg);
+    }
+
+    .service-card:hover .service-icon {
+      color: var(--main-color);
+    }
+
+    .service-card:hover .service-title {
+      color: var(--main-color);
+    }
+
+    /* Floating Tooltip on Skills & Portfolio Buttons */
+    .tooltip-wrapper {
+      position: relative;
+    }
+
+    .tooltip-badge {
+      position: absolute;
+      top: -38px;
+      left: 50%;
+      transform: translateX(-50%) translateY(6px);
+      background-color: #ffffff;
+      color: #1f242d;
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 6px;
+      white-space: nowrap;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.35s ease;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+      z-index: 20;
+    }
+
+    .tooltip-badge::after {
+      content: '';
+      position: absolute;
+      bottom: -5px;
+      left: 50%;
+      transform: translateX(-50%);
+      border-width: 5px 5px 0;
+      border-style: solid;
+      border-color: #ffffff transparent transparent transparent;
+    }
+
+    .tooltip-wrapper:hover .tooltip-badge {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* Button Neon Glow */
+    .btn-neon {
+      background-color: var(--main-color);
+      color: var(--bg-color);
+      border: 2px solid var(--main-color);
+      box-shadow: 0 0 14px rgba(124, 240, 61, 0.45);
+      transition: all 0.45s ease;
+    }
+
+    .btn-neon:hover {
+      background-color: transparent;
+      color: var(--main-color);
+      box-shadow: none;
+    }
+
+    /* Home first paint and responsive hero layout */
+#home.page-section.active { min-height: calc(100vh - 5rem); display: flex; align-items: center; }
+#home.page-section.active > div { width: 100%; }
+#home .hero-reveal { opacity: 1; transform: none; }
+#home.visible .hero-reveal { opacity: 1; transform: translateY(0); }
+@media (max-width: 1023px) { #home.page-section.active { padding-top: 2rem; padding-bottom: 2rem; } }
+html[dir="rtl"] #home .hero-reveal, html[dir="rtl"] #home h1, html[dir="rtl"] #home p { font-family: 'Vazirmatn', sans-serif; }

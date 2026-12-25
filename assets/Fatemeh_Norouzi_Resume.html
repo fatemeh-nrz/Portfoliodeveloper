@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fatemeh Norouzi - Resume</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --accent-gradient: linear-gradient(90deg, #4facfe, #00f2fe);
+            --text-primary: #1a202c;
+            --text-secondary: #4a5568;
+            --text-light: #718096;
+            --bg-primary: #ffffff;
+            --bg-secondary: #f7fafc;
+            --border-color: #e2e8f0;
+            --shadow-soft: 0 4px 20px rgba(0,0,0,0.08);
+            --shadow-medium: 0 8px 30px rgba(0,0,0,0.12);
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            line-height: 1.6;
+            color: var(--text-primary);
+            background: var(--bg-secondary);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 40px auto;
+            background: var(--bg-primary);
+            display: grid;
+            grid-template-columns: 350px 1fr;
+            min-height: calc(100vh - 80px);
+            box-shadow: var(--shadow-medium);
+            border-radius: 20px;
+            overflow: hidden;
+        }
+
+        .sidebar {
+            background: var(--primary-gradient);
+            color: white;
+            padding: 40px 30px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .sidebar::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: var(--accent-gradient);
+        }
+
+        .sidebar::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        .main-content {
+            padding: 40px 45px;
+            background: linear-gradient(135deg, var(--bg-primary) 0%, var(--bg-secondary) 100%);
+        }
+
+        .profile-section {
+            text-align: center;
+            margin-bottom: 35px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .profile-icon {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.15);
+            margin: 0 auto 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 48px;
+            font-weight: 600;
+            border: 3px solid rgba(255, 255, 255, 0.3);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 8px 32px rgba(0,0,0,0.2);
+            position: relative;
+        }
+
+        .profile-icon::before {
+            content: '';
+            position: absolute;
+            inset: -2px;
+            border-radius: 50%;
+            background: var(--accent-gradient);
+            z-index: -1;
+        }
+
+        .name {
+            font-size: 32px;
+            font-weight: 700;
+            margin-bottom: 8px;
+            letter-spacing: -0.5px;
+        }
+
+        .title {
+            font-size: 16px;
+            opacity: 0.9;
+            margin-bottom: 6px;
+            font-weight: 400;
+            background: rgba(255,255,255,0.15);
+            padding: 10px 20px;
+            border-radius: 25px;
+            display: inline-block;
+            backdrop-filter: blur(10px);
+        }
+
+        .age-info {
+            font-size: 14px;
+            opacity: 0.8;
+            margin-bottom: 30px;
+            font-style: italic;
+        }
+
+        .contact-info {
+            margin-bottom: 35px;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 12px;
+            font-size: 14px;
+            padding: 8px 12px;
+            transition: all 0.3s ease;
+            border-radius: 8px;
+        }
+
+        .contact-item:hover {
+            background: rgba(255,255,255,0.1);
+            transform: translateX(5px);
+        }
+
+        .contact-icon {
+            width: 24px;
+            margin-right: 12px;
+            text-align: center;
+            font-size: 16px;
+        }
+
+        .section-title {
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 20px;
+            color: white;
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 50px;
+            height: 3px;
+            background: var(--accent-gradient);
+            border-radius: 2px;
+        }
+
+        .main-content .section-title {
+            color: var(--text-primary);
+            font-size: 24px;
+            margin-bottom: 30px;
+        }
+
+        .main-content .section-title::after {
+            background: var(--primary-gradient);
+            width: 60px;
+            height: 4px;
+        }
+
+        .skills-list {
+            list-style: none;
+        }
+
+        .skill-item {
+            margin-bottom: 18px;
+            background: rgba(255,255,255,0.1);
+            padding: 16px;
+            border-radius: 12px;
+            border-left: 4px solid transparent;
+            border-image: var(--accent-gradient) 1;
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+        }
+
+        .skill-item:hover {
+            background: rgba(255,255,255,0.15);
+            transform: translateY(-2px);
+        }
+
+        .skill-name {
+            font-size: 14px;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+
+        .skill-bar {
+            width: 100%;
+            height: 8px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .skill-progress {
+            height: 100%;
+            background: var(--accent-gradient);
+            border-radius: 10px;
+            transition: width 0.8s ease;
+            position: relative;
+        }
+
+        .skill-progress::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            animation: shimmer 2s infinite;
+        }
+
+        @keyframes shimmer {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+
+        .languages li,
+        .soft-skills li {
+            margin-bottom: 10px;
+            font-size: 14px;
+            padding: 8px 16px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(5px);
+        }
+
+        .languages li:hover,
+        .soft-skills li:hover {
+            background: rgba(255,255,255,0.15);
+            transform: translateY(-1px);
+        }
+
+        .experience-item,
+        .project-item {
+            margin-bottom: 32px;
+            padding: 28px;
+            background: var(--bg-primary);
+            border-radius: 16px;
+            border: 1px solid var(--border-color);
+            position: relative;
+            transition: all 0.3s ease;
+            overflow: hidden;
+        }
+
+        .experience-item::before,
+        .project-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: var(--primary-gradient);
+        }
+
+        .experience-item:hover,
+        .project-item:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-medium);
+            border-color: transparent;
+        }
+
+        .job-title {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 6px;
+            letter-spacing: -0.3px;
+        }
+
+        .company-name {
+            font-size: 15px;
+            color: var(--text-secondary);
+            margin-bottom: 4px;
+            font-weight: 500;
+        }
+
+        .date-range {
+            font-size: 13px;
+            color: var(--text-light);
+            margin-bottom: 16px;
+            font-weight: 500;
+        }
+
+        .description {
+            font-size: 14px;
+            line-height: 1.6;
+            color: var(--text-secondary);
+        }
+
+        .description ul {
+            padding-left: 20px;
+            margin-top: 12px;
+        }
+
+        .description li {
+            margin-bottom: 8px;
+        }
+
+        .education-item {
+            margin-bottom: 24px;
+            padding: 20px;
+            background: var(--bg-primary);
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+        }
+
+        .degree {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 4px;
+        }
+
+        .university {
+            font-size: 14px;
+            color: var(--text-secondary);
+            margin-bottom: 4px;
+        }
+
+        .tech-skills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 16px;
+        }
+
+        .tech-skill {
+            background: linear-gradient(135deg, #e6f3ff, #cce7ff);
+            color: var(--text-primary);
+            padding: 8px 16px;
+            border-radius: 25px;
+            font-size: 12px;
+            font-weight: 600;
+            border: 1px solid #b3d9ff;
+            transition: all 0.3s ease;
+            cursor: default;
+        }
+
+        .tech-skill:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.3);
+        }
+
+        .contact-item a {
+            color: inherit;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .contact-item a:hover {
+            opacity: 0.8;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                grid-template-columns: 1fr;
+                margin: 20px;
+                border-radius: 16px;
+            }
+            
+            .sidebar {
+                padding: 30px 25px;
+            }
+            
+            .main-content {
+                padding: 30px 25px;
+            }
+        }
+
+        @media print {
+            body {
+                margin: 0;
+                background: white;
+            }
+            .container {
+                box-shadow: none;
+                margin: 0;
+                border-radius: 0;
+                max-width: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="sidebar">
+            <div class="profile-section">
+                <div class="profile-icon">FN</div>
+                <div class="name">Fatemeh Norouzi</div>
+                <div class="title">Full Stack Developer</div>
+                <div class="age-info">Born 1997</div>
+            </div>
+
+            <div class="contact-info">
+                <div class="contact-item">
+                    <span class="contact-icon">📞</span>
+                    <span>+98 992 191 4226</span>
+                </div>
+                <div class="contact-item">
+                    <span class="contact-icon">✉️</span>
+                    <span>
+                        <a href="mailto:fatemehnourozii1376@gmail.com">fatemehnourozii1376@gmail.com</a>
+                    </span>
+                </div>
+                <div class="contact-item">
+                    <span class="contact-icon">🌐</span>
+                    <span>
+                        <a href="https://www.linkedin.com/in/fatemeh-norouzi-9b4491363/">linkedin.com/in/fatemeh-norouzi</a>
+                    </span>
+                </div>
+                <div class="contact-item">
+                    <span class="contact-icon">⚡</span>
+                    <span>
+                        <a href="https://github.com/fatemeh-nrz/">github.com/fatemeh-nrz</a>
+                    </span>
+                </div>
+                <div class="contact-item">
+                    <span class="contact-icon">📍</span>
+                    <span>Hamedan, Iran</span>
+                </div>
+            </div>
+
+            <div class="section-title">Technical Skills</div>
+            <ul class="skills-list">
+                <li class="skill-item">
+                    <div class="skill-name">JavaScript & TypeScript</div>
+                    <div class="skill-bar">
+                        <div class="skill-progress" style="width: 95%"></div>
+                    </div>
+                </li>
+                <li class="skill-item">
+                    <div class="skill-name">React.js & Next.js</div>
+                    <div class="skill-bar">
+                        <div class="skill-progress" style="width: 100%"></div>
+                    </div>
+                </li>
+                <li class="skill-item">
+                    <div class="skill-name">Node.js & Express.js</div>
+                    <div class="skill-bar">
+                        <div class="skill-progress" style="width: 85%"></div>
+                    </div>
+                </li>
+                <li class="skill-item">
+                    <div class="skill-name">MongoDB & Database</div>
+                    <div class="skill-bar">
+                        <div class="skill-progress" style="width: 80%"></div>
+                    </div>
+                </li>
+                <li class="skill-item">
+                    <div class="skill-name">HTML/CSS & Styling</div>
+                    <div class="skill-bar">
+                        <div class="skill-progress" style="width: 95%"></div>
+                    </div>
+                </li>
+                <li class="skill-item">
+                    <div class="skill-name">Git & Version Control</div>
+                    <div class="skill-bar">
+                        <div class="skill-progress" style="width: 90%"></div>
+                    </div>
+                </li>
+            </ul>
+
+            <div class="section-title">Languages</div>
+            <ul class="languages">
+                <li>Persian (Native)</li>
+                <li>English (Intermediate)</li>
+            </ul>
+
+            <div class="section-title">Soft Skills</div>
+            <ul class="soft-skills">
+                <li>Problem Solving</li>
+                <li>Team Collaboration</li>
+                <li>Project Management</li>
+                <li>Client Communication</li>
+                <li>Adaptability</li>
+                <li>Time Management</li>
+            </ul>
+        </div>
+
+        <div class="main-content">
+            <div class="section-title">Professional Summary</div>
+            <div class="description" style="margin-bottom: 30px; font-size: 15px; line-height: 1.7;">
+                Passionate MERN Stack Developer with 6+ years of progressive experience in modern web development.
+                Started as a Frontend Developer (2021-2023) mastering React.js, Next.js, and modern JavaScript frameworks. 
+                Evolved into a Full-Stack Developer (2023-Present) with expertise in MongoDB, Express.js, Node.js, 
+                and complete application architecture. Proven track record with diverse international clients and 
+                seeking innovative remote opportunities in dynamic development environments.
+            </div>
+
+            <div class="section-title">Key Projects</div>
+
+            <div class="project-item">
+                <div class="job-title">Cryptocurrency Exchange Platform</div>
+                <div class="company-name">Full Stack Development</div>
+                <div class="description">
+                    Built comprehensive crypto trading platform with real-time price tracking using CoinGecko API. 
+                    Developed interactive charts and advanced filtering system for 20+ cryptocurrencies with 
+                    responsive design and optimized performance.
+                    <div class="tech-skills">
+                        <span class="tech-skill">React.js</span>
+                        <span class="tech-skill">CoinGecko API</span>
+                        <span class="tech-skill">Chart.js</span>
+                        <span class="tech-skill">Real-time Data</span>
+                        <span class="tech-skill">Responsive Design</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="project-item">
+                <div class="job-title">Airport Taxi Management System</div>
+                <div class="company-name">Frontend Development | International Client - Canada</div>
+                <div class="description">
+                    Collaborated with Canadian development team to build comprehensive taxi booking system for 
+                    major airport operations. Developed responsive user interface with advanced booking features, 
+                    real-time tracking, and seamless payment integration.
+                    <div class="tech-skills">
+                        <span class="tech-skill">JavaScript</span>
+                        <span class="tech-skill">React.js</span>
+                        <span class="tech-skill">REST APIs</span>
+                        <span class="tech-skill">Payment Integration</span>
+                        <span class="tech-skill">Real-time Tracking</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="project-item">
+                <div class="job-title">Digital Marketplace Platform</div>
+                <div class="company-name">Full Stack Development</div>
+                <div class="description">
+                    Developed comprehensive e-commerce platform for digital products with advanced filtering system, 
+                    secure payment gateway integration, user authentication, and admin dashboard for product management.
+                    <div class="tech-skills">
+                        <span class="tech-skill">MERN Stack</span>
+                        <span class="tech-skill">MongoDB</span>
+                        <span class="tech-skill">Node.js</span>
+                        <span class="tech-skill">Payment APIs</span>
+                        <span class="tech-skill">Authentication</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section-title">Professional Experience</div>
+            
+            <div class="experience-item">
+                <div class="job-title">MERN Stack Developer</div>
+                <div class="company-name">Freelance • Remote Work</div>
+                <div class="date-range">2023 - Present</div>
+                <div class="description">
+                    <ul>
+                        <li>Developed 8+ full-stack web applications using complete MERN stack technology</li>
+                        <li>Built scalable backend APIs with Node.js, Express.js, and MongoDB integration</li>
+                        <li>Implemented user authentication, data validation, and security best practices</li>
+                        <li>Integrated third-party APIs, payment gateways, and real-time features</li>
+                        <li>Deployed applications on cloud platforms with database management and optimization</li>
+                        <li>Collaborated with international clients ensuring project delivery within deadlines</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="experience-item">
+                <div class="job-title">Frontend Developer</div>
+                <div class="company-name">Freelance • Remote Work</div>
+                <div class="date-range">2021 - 2023</div>
+                <div class="description">
+                    <ul>
+                        <li>Created 12+ responsive web applications using React.js and Next.js frameworks</li>
+                        <li>Developed pixel-perfect user interfaces with HTML5, CSS3, and modern JavaScript</li>
+                        <li>Implemented state management using React hooks, Context API, and Redux basics</li>
+                        <li>Collaborated with backend developers for seamless REST API integration</li>
+                        <li>Optimized applications for performance, SEO, and cross-browser compatibility</li>
+                        <li>Maintained clean, documented code following industry best practices</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="section-title">Education</div>
+            <div class="education-item">
+                <div class="degree">Master of Software Engineering</div>
+                <div class="university">Ganjnameh Non-Profit University, Hamedan</div>
+                <div class="date-range">2021 - 2023</div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
